@@ -1,0 +1,89 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap</title>
+    <link rel="stylesheet" href="~/css/LoginPage.css">
+</head>
+<body>
+
+    <!-- SOL PANEL -->
+    <div class="panel-left">
+        <div class="brand-logo">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="8" fill="#6366f1" />
+                <path d="M16 8L24 12.5V21.5L16 26L8 21.5V12.5L16 8Z" stroke="white" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cx="16" cy="17" r="3.5" fill="white" />
+            </svg>
+            <span class="brand-name">Vega</span>
+        </div>
+
+        <h2>Alışverişin<br /><span>yeni adresi</span>.</h2>
+        <p>Hesabınıza giriş yaparak kişiselleştirilmiş alışveriş deneyiminin tadını çıkarın.</p>
+
+        <div class="dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+    <!-- SAĞ FORM -->
+    <div class="panel-right">
+        <div class="form-box">
+            <h1>Tekrar hoş geldiniz</h1>
+            @if (ViewBag.Error != null)
+            {
+                <div class="errorBox">
+                    <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                    </svg>
+                    @ViewBag.Error
+                </div>
+            }
+            @if (ViewBag.Success != null)
+            {
+                <div class="successBox">
+                    <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    @ViewBag.Success
+                </div>
+            }
+
+            <p class="sub">Hesabınıza giriş yapın</p>
+            <form method="post" action="/LoginScreen/LoginPage">
+            <div class="field">
+                <label for="email" name="Email">E-posta adresi</label>
+                <input type="email" id="email" name="Email" placeholder="ornek@email.com" />
+            </div>
+      
+            <div class="field">
+                <label for="password" name="Password">Şifre</label>
+                <input type="password" id="password" name="Password" placeholder="••••••••" />
+                <div class="forgot">
+                    <a href="#">Şifremi unuttum?</a>
+                </div>
+            </div>
+
+                <button type="submit" class="btn-primary">Giriş yap</button>
+            </form>
+            <div class="or-row">
+                <div class="or-line"></div>
+                <span class="or-text">hesabın yok mu?</span>
+                <div class="or-line"></div>
+            </div>
+
+            <a href="/LoginScreen/Register">
+                <button class="btn-secondary">Kayıt ol</button>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

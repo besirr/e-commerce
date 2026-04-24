@@ -1,0 +1,328 @@
+:root {
+    --indigo:      #6366f1;
+    --indigo-dark: #4338ca;
+    --indigo-dim:  #eef2ff;
+    --navy:        #0f172a;
+    --slate:       #64748b;
+    --light:       #f8fafc;
+    --white:       #ffffff;
+    --border:      #e2e8f0;
+    --green:       #16a34a;
+}
+
+.addproduct-page {
+    padding: 2.5rem 2rem;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* ── HEADER ── */
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: var(--slate);
+    text-decoration: none;
+    margin-bottom: 0.8rem;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--indigo);
+}
+
+.page-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.2rem;
+}
+
+.page-header p {
+    font-size: 13px;
+    color: var(--slate);
+}
+
+/* ── FORM CARD ── */
+.form-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    transition: box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-card:hover {
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+.form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: #fafbfc;
+}
+
+.form-card-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--indigo-dim);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.form-card-header h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+}
+
+.form-card-header p {
+    font-size: 12px;
+    color: var(--slate);
+}
+
+.form-card-body {
+    padding: 1.5rem;
+}
+
+/* ── FIELDS ── */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-field {
+    margin-bottom: 1rem;
+}
+
+.form-field:last-child {
+    margin-bottom: 0;
+}
+
+.form-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slate);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+}
+
+.required {
+    color: #ef4444;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--light);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    color: var(--navy);
+    outline: none;
+    transition: border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+}
+
+.form-field select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 38px;
+}
+
+.form-field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--indigo);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    background: var(--white);
+}
+
+/* ── FILE UPLOAD ── */
+.file-upload-area {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.25s, background 0.25s;
+    background: var(--light);
+}
+
+.file-upload-area:hover {
+    border-color: var(--indigo);
+    background: var(--indigo-dim);
+}
+
+.file-upload-icon {
+    font-size: 32px;
+    margin-bottom: 0.5rem;
+}
+
+.file-upload-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+}
+
+.file-upload-hint {
+    font-size: 12px;
+    color: var(--slate);
+}
+
+.field-hint {
+    font-size: 12px;
+    color: var(--slate);
+    margin-top: 4px;
+    display: block;
+}
+
+.image-preview {
+    width: 100%;
+    max-height: 240px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    margin-top: 1rem;
+}
+
+/* ── TOGGLE ── */
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+}
+
+.toggle-label input[type="checkbox"] {
+    display: none;
+}
+
+.toggle-switch {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    background: #cbd5e1;
+    border-radius: 999px;
+    transition: background 0.3s;
+    flex-shrink: 0;
+}
+
+.toggle-switch::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+}
+
+.toggle-label input:checked + .toggle-switch {
+    background: var(--indigo);
+}
+
+.toggle-label input:checked + .toggle-switch::after {
+    transform: translateX(20px);
+}
+
+.toggle-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+}
+
+/* ── ACTIONS ── */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 0.5rem;
+    padding-bottom: 1rem;
+}
+
+.btn-cancel {
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--slate);
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-cancel:hover {
+    background: var(--light);
+    color: var(--navy);
+}
+
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    background: var(--indigo);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(99, 102, 241, 0.3);
+    transition: background 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-submit:hover {
+    background: var(--indigo-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 16px rgba(99, 102, 241, 0.4);
+}
+
+.btn-submit:active {
+    transform: scale(0.97);
+}
+
+@media (max-width: 600px) {
+    .addproduct-page { padding: 1.5rem 1rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .form-actions { flex-direction: column-reverse; }
+    .btn-cancel, .btn-submit { width: 100%; justify-content: center; }
+}

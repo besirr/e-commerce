@@ -1,0 +1,183 @@
+@model commerce.Models.Users
+
+
+@{
+    ViewData["Title"] = "Profilim";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/ProfilePage.css" asp-append-version="true">
+}
+
+<div class="profile-page">
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="successBox">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            @ViewBag.Success
+        </div>
+    }
+
+    <!-- BAŞLIK -->
+    <div class="profile-header">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-header-info">
+            <h1>@Model.NameAndSurname</h1>
+            <p>@Model.Email</p>
+            <span class="profile-badge">
+                <svg width="11" height="11" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                Üye
+            </span>
+        </div>
+    </div>
+
+    <!-- İSTATİSTİKLER -->
+    <div class="profile-stats">
+        <div class="stat-card">
+            <strong>0</strong>
+            <span>Sipariş</span>
+        </div>
+        <div class="stat-card">
+            <strong>0</strong>
+            <span>Favoriler</span>
+        </div>
+        <div class="stat-card">
+            <strong>0</strong>
+            <span>İnceleme</span>
+        </div>
+    </div>
+    @if (ViewBag.Error != null)
+    {
+        <div class="errorBox">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+            @ViewBag.Error
+        </div>
+    }
+    @if (ViewBag.Success != null)
+    {
+        <div class="successBox">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            @ViewBag.Success
+        </div>
+    }
+
+    <!-- KİŞİSEL BİLGİLER -->
+    <div id="profileMessage"></div>
+    <div class="profile-card">
+        <div class="card-header">
+            <div class="card-header-icon">👤</div>
+            <div>
+                <h2>Kişisel Bilgiler</h2>
+                <p>Ad, soyad ve doğum tarihi bilgilerini güncelle</p>
+            </div>
+        </div>
+        <form method="post" action="/Home/Profile">
+            <div class="card-body">
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Ad Soyad</label>
+                        <input type="text" id="NameAndSurname" name="NameAndSurname" value="@Model.NameAndSurname" />
+                    </div>
+                    <div class="form-field">
+                        <label>Doğum Tarihi</label>
+                        <input type="date" id="Birthday" name="Birthday" value="@Model.Birthday.ToString("yyyy-MM-dd")" />
+                    </div>
+                </div>
+                <div class="form-row full">
+                    <div class="form-field">
+                        <label>E-posta</label>
+                        <input type="email" value="@Model.Email" disabled />
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button type="button" onclick="UpdateProfile(@Model.UserId)" class="btn-save">Kaydet</button>
+            </div>
+        </form>
+    </div>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="errorBox">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+            @ViewBag.Error
+        </div>
+    }
+    @if (ViewBag.Success != null)
+    {
+        <div class="successBox">
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            @ViewBag.Success
+        </div>
+    }
+
+    <!-- ŞİFRE DEĞİŞTİR -->
+    <div id="passwordMessage"></div>
+    <div class="profile-card">
+        <div class="card-header">
+            <div class="card-header-icon">🔒</div>
+            <div>
+                <h2>Şifre Değiştir</h2>
+                <p>Hesabının güvenliği için şifreni güncelle</p>
+            </div>
+        </div>
+        <form method="post" action="/Home/Profile">
+            <div class="card-body">
+                <div class="form-row full">
+                    <div class="form-field">
+                        <label>Mevcut Şifre</label>
+                        <input type="password" id="CurrentPassword" name="CurrentPassword" placeholder="••••••••" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Yeni Şifre</label>
+                        <input type="password" id="NewPassword" name="NewPassword" placeholder="••••••••" />
+                    </div>
+                    <div class="form-field">
+                        <label>Yeni Şifre Tekrar</label>
+                        <input type="password" id="ConfirmPassword" name="ConfirmPassword" placeholder="••••••••" />
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button type="button" class="btn-save" onclick="changePassword(@Model.UserId)">Şifreyi Güncelle</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- TEHLİKELİ BÖLGE -->
+    <div class="profile-card danger-zone">
+        <div class="card-header">
+            <div class="card-header-icon">⚠️</div>
+            <div>
+                <h2>Tehlikeli Bölge</h2>
+                <p>Bu işlemler geri alınamaz</p>
+            </div>
+        </div>
+        <div class="card-body">
+            <p class="danger-text">Hesabını silersen tüm veriler kalıcı olarak silinir ve bu işlem geri alınamaz.</p>
+        </div>
+        <div class="card-footer">
+            <a href="/Home/DeleteUser" onclick="return confirm('Hesabını silmek istediğine emin misin? Bu işlem geri alınamaz.')">
+                <button type="button" class="btn-danger">Hesabı Sil</button>
+            </a>
+        </div>
+    </div>
+
+</div>
+<script src="~/js/Profile.js"></script>

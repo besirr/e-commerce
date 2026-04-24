@@ -1,0 +1,125 @@
+@{
+    ViewData["Title"] = "Anasayfa";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/HomePage.css" asp-append-version="true">
+}
+
+@section FullWidth {
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">
+            <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z" />
+            </svg>
+            Yeni sezon ürünleri geldi
+        </div>
+        <h1>Alışverişin<br /><span>yeni adresi</span></h1>
+        <p>Binlerce ürün, uygun fiyatlar ve hızlı teslimatla istediğin her şey bir tık uzağında.</p>
+        <div class="hero-actions">
+            <a href="/Product/Catalog" class="btn-hero-primary">Alışverişe Başla</a>
+            <a href="/Category/Index" class="btn-hero-secondary">Kategorileri Keşfet</a>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-item">
+            <strong>50K+</strong>
+            <span>Ürün</span>
+        </div>
+        <div class="stat-item">
+            <strong>120K+</strong>
+            <span>Mutlu Müşteri</span>
+        </div>
+        <div class="stat-item">
+            <strong>%98</strong>
+            <span>Memnuniyet</span>
+        </div>
+        <div class="stat-item">
+            <strong>24/7</strong>
+            <span>Destek</span>
+        </div>
+    </div>
+}
+
+<!-- KATEGORİLER -->
+<div class="section">
+    <h2 class="section-title">Kategoriler</h2>
+    <p class="section-sub">İhtiyacın olan her şey burada</p>
+    <div class="categories">
+        <div class="category-card">
+            <div class="category-icon">👗</div>
+            <h3>Giyim</h3>
+            <p>1.200+ ürün</p>
+        </div>
+        <div class="category-card">
+            <div class="category-icon">💻</div>
+            <h3>Elektronik</h3>
+            <p>850+ ürün</p>
+        </div>
+        <div class="category-card">
+            <div class="category-icon">🏠</div>
+            <h3>Ev & Yaşam</h3>
+            <p>2.400+ ürün</p>
+        </div>
+        <div class="category-card">
+            <div class="category-icon">⚽</div>
+            <h3>Spor</h3>
+            <p>640+ ürün</p>
+        </div>
+    </div>
+</div>
+
+<!-- ÖNE ÇIKAN ÜRÜNLER -->
+<div class="section" style="padding-top: 0;">
+    <h2 class="section-title">Öne Çıkan Ürünler</h2>
+    <p class="section-sub">Bu hafta en çok tercih edilenler</p>
+    <div class="products">
+        <div class="product-card">
+            <div class="product-img bg1">👟</div>
+            <div class="product-info">
+                <h4>Spor Ayakkabı</h4>
+                <p>Hafif ve konforlu tasarım</p>
+                <div class="product-footer">
+                    <span class="price">₺899</span>
+                    <button class="btn-add">+ Sepete Ekle</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img bg2">🎧</div>
+            <div class="product-info">
+                <h4>Kablosuz Kulaklık</h4>
+                <p>40 saat pil ömrü</p>
+                <div class="product-footer">
+                    <span class="price">₺1.299</span>
+                    <button class="btn-add">+ Sepete Ekle</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="product-img bg3">⌚</div>
+            <div class="product-info">
+                <h4>Akıllı Saat</h4>
+                <p>Sağlık ve fitness takibi</p>
+                <div class="product-footer">
+                    <span class="price">₺2.499</span>
+                    <button class="btn-add">+ Sepete Ekle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+    <div>
+        <h2>İlk alışverişinde %20 indirim!</h2>
+        <p>Hemen kayıt ol, fırsatı kaçırma.</p>
+    </div>
+    <a href="/LoginScreen/Register">
+        <button class="btn-banner">Hemen Kayıt Ol</button>
+    </a>
+</div>

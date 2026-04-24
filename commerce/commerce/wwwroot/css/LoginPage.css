@@ -1,0 +1,318 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── CSS Değişkenleri ── */
+:root {
+    --red:          #dc2626;
+    --red-dim:      #fef2f2;
+    --red-border:   #fecaca;
+    --green:        #16a34a;
+    --green-dim:    #f0fdf4;
+    --green-border: #bbf7d0;
+    --radius-sm:    8px;
+}
+
+/* ── Mesaj Kutuları ── */
+.errorBox,
+.successBox {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.83rem;
+    font-weight: 500;
+    margin-bottom: 18px;
+    line-height: 1.4;
+}
+
+.errorBox {
+    background: var(--red-dim);
+    border: 1px solid var(--red-border);
+    color: var(--red);
+    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.successBox {
+    background: var(--green-dim);
+    border: 1px solid var(--green-border);
+    color: var(--green);
+    animation: successPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+    .errorBox svg,
+    .successBox svg {
+        flex-shrink: 0;
+    }
+/* SOL PANEL */
+.panel-left {
+    width: 45%;
+    background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 4rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.panel-left::before {
+    content: '';
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.15);
+    top: -80px;
+    right: -80px;
+}
+
+.panel-left::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.12);
+    bottom: 60px;
+    left: -60px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 3.5rem;
+    z-index: 1;
+}
+
+.brand-logo svg {
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.panel-left h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+    z-index: 1;
+}
+
+.panel-left h2 span {
+    color: #818cf8;
+}
+
+.panel-left p {
+    font-size: 15px;
+    color: #94a3b8;
+    line-height: 1.7;
+    max-width: 300px;
+    z-index: 1;
+}
+
+.dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 3rem;
+    z-index: 1;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4338ca;
+}
+
+.dot.active {
+    background: #818cf8;
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* SAG FORM */
+.panel-right {
+    flex: 1;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+.form-box h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.4rem;
+}
+
+.form-box .sub {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 2.2rem;
+}
+
+.field {
+    margin-bottom: 1.1rem;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: 'Segoe UI', sans-serif;
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                background 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+    input::placeholder {
+        color: #cbd5e1;
+    }
+
+    input:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+        background: #fff;
+    }
+
+.forgot {
+    text-align: right;
+    margin-top: 5px;
+}
+
+    .forgot a {
+        font-size: 12px;
+        color: #6366f1;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .forgot a:hover {
+            color: #4338ca;
+        }
+
+.btn-primary {
+    width: 100%;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+    transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+}
+
+    .btn-primary:hover {
+        opacity: 0.9;
+        box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+    }
+
+    .btn-primary:active {
+        transform: scale(0.98);
+    }
+
+.or-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 1.2rem 0;
+}
+
+.or-line {
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.or-text {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Segoe UI', sans-serif;
+    background: #ffffff;
+    color: #6366f1;
+    border: 1.5px solid #c7d2fe;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+    .btn-secondary:hover {
+        background: #eef2ff;
+    }
+
+    .btn-secondary:active {
+        transform: scale(0.98);
+    }
+
+@media (max-width: 768px) {
+    .panel-left {
+        display: none;
+    }
+
+    body {
+        background: #f8fafc;
+    }
+}

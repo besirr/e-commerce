@@ -1,0 +1,21 @@
+@model List<commerce.Models.Category>
+
+@{
+    var currentCategoryId = Context.Request.Query["categoryId"].ToString();
+    var currentPath = Context.Request.Path.ToString();
+    var isCatalog = currentPath.Contains("/Product/Catalog");
+}
+
+@foreach (var cat in Model)
+{
+    var isActive = isCatalog && currentCategoryId == cat.Id.ToString();
+    <a class="sidebar-item @(isActive ? "active" : "")" href="/Product/Catalog?categoryId=@cat.Id">
+        <span class="sidebar-icon">🏷️</span>
+        @cat.CategoryName
+    </a>
+}
+
+@if (!Model.Any())
+{
+    <span class="sidebar-item" style="cursor:default; opacity:0.5; font-size:13px;">Kategori yok</span>
+}

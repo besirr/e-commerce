@@ -1,0 +1,134 @@
+@model List<commerce.Models.Product>
+
+@{
+    ViewData["Title"] = "Ürünlerim";
+    var categories = ViewBag.Categories as Dictionary<int, string>;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/MyProducts.css" asp-append-version="true">
+}
+
+<div class="myproducts-page">
+
+    <div class="page-header">
+        <div>
+            <h1>Ürünlerim</h1>
+            <p>Satışa sunduğun ürünleri buradan yönet</p>
+        </div>
+        <a href="/Product/AddProduct" class="btn-add">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Ürün Ekle
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <h2>Henüz ürün eklemedin</h2>
+            <p>İlk ürününü ekleyerek satışa başla.</p>
+            <a href="/Product/AddProduct" class="btn-add">Ürün Ekle</a>
+        </div>
+    }
+    else
+    {
+        <div class="products-table-wrapper">
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>Görsel</th>
+                        <th>Ürün Adı</th>
+                        <th>Kategori</th>
+                        <th>Fiyat</th>
+                        <th>Stok</th>
+                        <th>Max Adet</th>
+                        <th>Durum</th>
+                        <th>Eklenme Tarihi</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var product in Model)
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(product.ImagePath))
+                                {
+                                    <img src="@product.ImagePath" alt="@product.ProductName" class="product-thumb" />
+                                }
+                                else
+                                {
+                                    <div class="product-thumb-placeholder">🖼️</div>
+                                }
+                            </td>
+                            <td>
+                                <div class="product-name">@product.ProductName</div>
+                                @if (!string.IsNullOrEmpty(product.Description))
+                                {
+                                    <div class="product-desc">@(product.Description.Length > 60 ? product.Description.Substring(0, 60) + "..." : product.Description)</div>
+                                }
+                            </td>
+                            <td>
+                                <span class="category-badge">
+                                    @(categories != null && categories.ContainsKey(product.CategoryId) ? categories[product.CategoryId] : "-")
+                                </span>
+                            </td>
+                            <td class="price-cell">@product.Price.ToString("N2") ₺</td>
+                            <td class="stock-cell">@product.Stock</td>
+                            <td class="stock-cell">@product.MaxPurchaseLimit</td>
+                            <td>
+                                @if (product.IsActive)
+                                {
+                                    <span class="status-badge active">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge passive">Pasif</span>
+                                }
+                            </td>
+                            <td class="date-cell">@product.CreatedAt.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="/Product/EditProduct/@product.Id" class="btn-edit">
+                                        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                        </svg>
+                                        Düzenle
+                                    </a>
+                                    <button class="btn-delete" onclick="confirmDelete(@product.Id, '@product.ProductName')">
+                                        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                        Sil
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</div>
+
+<!-- SİL ONAY MODALİ -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-box">
+        <div class="modal-icon">🗑️</div>
+        <h3 id="modalTitle">Ürünü sil</h3>
+        <p id="modalDesc">Bu ürünü silmek istediğine emin misin? Bu işlem geri alınamaz.</p>
+        <div class="modal-actions">
+            <button class="modal-btn-cancel" onclick="closeModal()">İptal</button>
+            <form id="deleteForm" method="post" style="display:inline">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="modal-btn-delete">Evet, Sil</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/MyProducts.js" asp-append-version="true"></script>

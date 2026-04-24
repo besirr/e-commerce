@@ -1,0 +1,175 @@
+@model commerce.Models.Product
+
+@{
+    ViewData["Title"] = "Ürünü Düzenle";
+    var parentCategories = ViewBag.ParentCategories as List<commerce.Models.Category>;
+    var selectedParentId = ViewBag.SelectedParentId as int?;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/AddProduct.css" asp-append-version="true">
+}
+
+<div class="addproduct-page">
+
+    <div class="page-header">
+        <div>
+            <a href="/Product/MyProducts" class="back-link">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                Ürünlerime Dön
+            </a>
+            <h1>Ürünü Düzenle</h1>
+            <p>Değiştirmek istediğin alanları güncelle</p>
+        </div>
+    </div>
+
+    <form method="post" action="/Product/EditProduct" enctype="multipart/form-data" class="product-form">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="hidden" name="SellerId" value="@Model.SellerId" />
+        <input type="hidden" name="CreatedAt" value="@Model.CreatedAt.ToString("o")" />
+
+        <div class="form-card">
+            <div class="form-card-header">
+                <div class="form-card-icon">📝</div>
+                <div>
+                    <h2>Temel Bilgiler</h2>
+                    <p>Ürün adı, açıklama ve kategori</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+
+                <div class="form-field">
+                    <label>Ürün Adı <span class="required">*</span></label>
+                    <input type="text" name="ProductName" value="@Model.ProductName" required />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Ana Kategori <span class="required">*</span></label>
+                        <select id="parentCategory" onchange="loadSubcategories(this.value)">
+                            <option value="">-- Kategori Seç --</option>
+                            @if (parentCategories != null)
+                            {
+                                foreach (var cat in parentCategories)
+                                {
+                                    if (selectedParentId == cat.Id)
+                                    {
+                                        <option value="@cat.Id" selected>@cat.CategoryName</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@cat.Id">@cat.CategoryName</option>
+                                    }
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Alt Kategori <span class="required">*</span></label>
+                        <select id="subCategory" name="CategoryId" required data-current="@Model.CategoryId">
+                            <option value="">Yükleniyor...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label>Açıklama</label>
+                    <textarea name="Description" rows="4">@Model.Description</textarea>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="form-card-header">
+                <div class="form-card-icon">💰</div>
+                <div>
+                    <h2>Fiyat & Stok</h2>
+                    <p>Ürünün fiyatı ve mevcut stok miktarı</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Fiyat (₺) <span class="required">*</span></label>
+                        <input type="number" name="Price" step="0.01" min="0" value="@Model.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)" required />
+                    </div>
+                    <div class="form-field">
+                        <label>Stok <span class="required">*</span></label>
+                        <input type="number" name="Stock" min="0" value="@Model.Stock.ToString(System.Globalization.CultureInfo.InvariantCulture)" required />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Kişi Başı Maks. Adet</label>
+                        <input type="number" name="MaxPurchaseLimit" min="1" value="@(Model.MaxPurchaseLimit.HasValue ? Model.MaxPurchaseLimit.Value.ToString() : "")" placeholder="Sınırsız" />
+                        <span class="field-hint">Boş bırakırsan sınır uygulanmaz.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="form-card-header">
+                <div class="form-card-icon">🖼️</div>
+                <div>
+                    <h2>Ürün Görseli</h2>
+                    <p>Boş bırakırsan mevcut görsel korunur</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <img id="imagePreview" class="image-preview" src="@Model.ImagePath" alt="Mevcut Görsel" style="display:block; margin-bottom:1rem;" />
+                }
+                else
+                {
+                    <img id="imagePreview" class="image-preview" src="" alt="" style="display:none; margin-bottom:1rem;" />
+                }
+                <div class="form-field">
+                    <label>Yeni Fotoğraf Yükle</label>
+                    <div class="file-upload-area" id="fileUploadArea" onclick="document.getElementById('photoInput').click()">
+                        <div class="file-upload-icon">📷</div>
+                        <p class="file-upload-text">Değiştirmek için tıkla</p>
+                        <p class="file-upload-hint">JPG, PNG, WebP — maks. 5MB</p>
+                        <input type="file" id="photoInput" name="photo" accept="image/*" style="display:none" onchange="previewImage(this)" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="form-card-header">
+                <div class="form-card-icon">⚙️</div>
+                <div>
+                    <h2>Durum</h2>
+                    <p>Ürün satışa açık mı?</p>
+                </div>
+            </div>
+            <div class="form-card-body">
+                <label class="toggle-label">
+                    <input type="checkbox" name="IsActive" value="true" id="isActiveToggle" @(Model.IsActive ? "checked" : "") />
+                    <span class="toggle-switch"></span>
+                    <span class="toggle-text" id="toggleText">@(Model.IsActive ? "Aktif — Satışa açık" : "Pasif — Satışa kapalı")</span>
+                    <input type="hidden" name="IsActive" value="false" />
+                </label>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="/Product/MyProducts" class="btn-cancel">İptal</a>
+            <button type="submit" class="btn-submit">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                Değişiklikleri Kaydet
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+<script src="~/js/EditProduct.js" asp-append-version="true"></script>

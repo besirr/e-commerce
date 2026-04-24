@@ -1,0 +1,81 @@
+@model List<commerce.Models.Category>
+
+@{
+    ViewData["Title"] = "Kategoriler";
+    var allCategories = ViewBag.AllCategories as List<commerce.Models.Category>;
+    var productCounts = ViewBag.ProductCounts as Dictionary<int, int>;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/Category.css" asp-append-version="true">
+}
+
+<div class="categories-page">
+
+    <div class="page-header">
+        <div>
+            <h1>Kategoriler</h1>
+            <p>Aradığın ürünü kategori üzerinden bul</p>
+        </div>
+        @if (Context.Session.GetString("Authority") == "1")
+        {
+            <a href="/Category/Manage" class="btn-manage">
+                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                Kategorileri Yönet
+            </a>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <div class="empty-icon">🏷️</div>
+            <h2>Henüz kategori eklenmemiş</h2>
+            <p>Yakında kategoriler burada görünecek.</p>
+        </div>
+    }
+    else
+    {
+        <div class="categories-grid">
+            @foreach (var parent in Model)
+            {
+                var subcategories = allCategories?.Where(c => c.ParentCategoryId == parent.Id).ToList() ?? new();
+                var parentProductCount = productCounts != null && productCounts.ContainsKey(parent.Id) ? productCounts[parent.Id] : 0;
+                var subProductTotal = subcategories.Sum(s => productCounts != null && productCounts.ContainsKey(s.Id) ? productCounts[s.Id] : 0);
+                var totalCount = parentProductCount + subProductTotal;
+
+                <div class="category-card" onclick="window.location='/Product/Catalog?categoryId=@parent.Id'">
+                    <div class="category-card-header">
+                        <div class="category-icon">@parent.CategoryName[0].ToString().ToUpper()</div>
+                        <div class="category-meta">
+                            <h3>@parent.CategoryName</h3>
+                            <span class="product-count">@totalCount ürün</span>
+                        </div>
+                    </div>
+                    @if (subcategories.Any())
+                    {
+                        <div class="subcategory-list">
+                            @foreach (var sub in subcategories)
+                            {
+                                var subCount = productCounts != null && productCounts.ContainsKey(sub.Id) ? productCounts[sub.Id] : 0;
+                                <a class="subcategory-item"
+                                   href="/Product/Catalog?categoryId=@sub.Id"
+                                   onclick="event.stopPropagation()">
+                                    <span>@sub.CategoryName</span>
+                                    @if (subCount > 0)
+                                    {
+                                        <span class="sub-count">@subCount</span>
+                                    }
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+</div>
